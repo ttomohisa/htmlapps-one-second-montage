@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
+- Add a version-only copy action with a manual fallback when clipboard access is denied.
+
 ## 1.4.0 - 2026-11-17
 
 - Remove the ambiguous ready-state heading while preserving the item count, duration and creation actions.

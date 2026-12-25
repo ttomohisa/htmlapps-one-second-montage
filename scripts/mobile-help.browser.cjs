@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
-const buildSelector = '.build-details details';
+const buildSelector = '[data-bk-about]';
 
 
 async function prepareApp(page, width, label) {
@@ -191,7 +191,7 @@ async function main() {
               }), label + ': desktop badge text fits');
             }
             assert.equal(await page.locator('main #buildVersion').count(), 0, label);
-            assert.equal(await page.locator('footer').isVisible(), width > 600, label);
+            assert.equal(await page.locator('footer').isVisible(), page.viewportSize().width > 820, label);
             assert.equal(await page.locator('.page-intro').isVisible(), true, label + ': hero shown initially');
             assert.equal(await page.locator('#startOverview').isVisible(), true, label + ': first-visit steps shown initially');
             if(file==='dist/index.html'&&language==='ja'){
@@ -282,7 +282,7 @@ async function main() {
             for (const id of ['buildVersion', 'builtAt', 'dependencyCount']) assert.equal(await page.locator('#' + id).count(), 1, label);
 
             if (await page.locator(buildSelector).getAttribute('open') === null) {
-              const summary = page.locator(buildSelector).locator('summary');
+              const summary = page.locator(buildSelector).locator(':scope > summary');
               await summary.focus();
               await page.keyboard.press('Enter');
               assert.equal(await page.locator(buildSelector).getAttribute('open'), '', label);
@@ -291,7 +291,9 @@ async function main() {
               assert.match(await page.locator('#builtAt').innerText(), /\d{4}/, label + ': populated build timestamp');
             }
             await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
-            const finalItem = page.locator('#dependencyCount');
+            const finalItem = page.locator('[data-bk-about] [data-bk-copy]');
+            assert.match(await page.locator('#dependencyCount').textContent(), /^\d+$/);
+            await finalItem.scrollIntoViewIfNeeded();
             const finalBox = await finalItem.boundingBox(), bodyBox = await body.boundingBox();
             console.log('GEOMETRY ' + label + ' ' + JSON.stringify({ finalBox, bodyBox, viewportHeight: height }));
             assert.ok(finalBox && bodyBox && finalBox.y >= 0 && finalBox.y + finalBox.height <= height && finalBox.y >= bodyBox.y - 1 && finalBox.y + finalBox.height <= bodyBox.y + bodyBox.height + 1, label + ': final Help item reachable');

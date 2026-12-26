@@ -171,3 +171,7 @@ Licensed under the [MIT License](LICENSE).
 ## Version and licensing
 
 In Help, open **About this app** for the version, UTC build time, full app license and source address. This works even in a saved HTML file with no connection. **Copy version info** copies only public build details. Input and filenames stay out of the clipboard.
+
+## v1.4.1
+
+Tab reaches the visible file picker once per action. Status messages stay clear of controls and allow clicks and taps through the message text.

@@ -316,6 +316,7 @@
 <dialog id="deleteDialog" aria-labelledby="deleteDialogTitle" aria-describedby="deleteDialogBody deleteItemName"><div class="dialog-header"><h2 id="deleteDialogTitle" data-i18n="deleteDialogTitle">この素材を削除しますか？</h2><button class="dialog-close" id="closeDeleteButton" type="button" data-i18n-aria-label="cancel" aria-label="キャンセル"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div><div class="dialog-body"><p id="deleteDialogBody" data-i18n="deleteDialogBody">一覧からこの素材を削除します。</p><p class="delete-target" id="deleteItemName"></p></div><div class="dialog-footer"><button class="button" id="cancelDeleteButton" type="button" data-i18n="cancel">キャンセル</button><button class="button danger" id="confirmDeleteButton" type="button" data-i18n="deleteConfirm">削除する</button></div></dialog>
 <dialog id="replaceDialog" aria-labelledby="replaceDialogTitle" aria-describedby="replaceDialogBody"><div class="dialog-header"><h2 id="replaceDialogTitle" data-i18n="replaceDialogTitle">動画を作り直しますか？</h2><button class="dialog-close" id="closeReplaceButton" type="button" data-i18n-aria-label="cancel" aria-label="キャンセル"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div><div class="dialog-body"><p id="replaceDialogBody" data-i18n="replaceDialogBody">今の完成動画は削除され、新しい設定や並び順で作り直します。まだ保存していない場合は、先にMP4を保存してください。</p></div><div class="dialog-footer"><button class="button" id="cancelReplaceButton" type="button" data-i18n="cancel">キャンセル</button><button class="button primary" id="confirmReplaceButton" type="button" data-i18n="replaceAndCreate">作り直す</button></div></dialog>
 <dialog id="helpDialog" aria-labelledby="helpTitle" aria-describedby="helpIntro" data-bk-panel="help"><div class="dialog-header"><h2 id="helpTitle" data-i18n="helpTitle">使い方と注意事項</h2><button class="dialog-close" id="closeHelpButton" type="button" data-i18n-aria-label="close" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12"/><path d="M18 6 6 18"/></svg></button></div><div class="dialog-body"><!-- APP:HELP:BEGIN --><p id="helpIntro" data-i18n="helpIntro">写真や動画をまとめて選び、1素材1秒でつないだ動画を作るツールです。必要ならBGMと撮影年の区切りを追加できます。複雑な動画編集機能はありません。</p><div class="help-facts"><div class="help-fact"><strong data-i18n="helpRuleTitle">1素材 = 1秒</strong><span data-i18n="helpRuleBody">画像は1秒表示し、動画は選んだ1秒を使います。</span></div><div class="help-fact"><strong data-i18n="helpAudioTitle">BGMは任意</strong><span data-i18n="helpAudioBody">素材動画の元音声は使わず、必要ならBGMを1曲ループできます。</span></div></div><h3 data-i18n="helpBasicsTitle">使い方</h3><ol><li data-i18n="helpStep1">JPEG / PNG / WebP画像、MP4 / WebM動画をまとめて選びます。PCでは追加件数が画面上部に表示されます。</li><li data-i18n="helpStep2">並び順と自動で選ばれた1秒を確認します。「並べ替え」から「全素材を逆順にする」で写真も含む全体を反転できます。動画を選ぶと使う1秒を調整できます。「画面いっぱい」の場合は各素材の「位置」で切り抜き位置も動かせます。削除の「元に戻す」は5秒間で、読み込み・作成中は操作できません。</li><li data-i18n="helpStep3">「動画を作る」を押し、完成後にプレビューしてMP4を保存します。</li></ol><h3 data-i18n="helpFormatsTitle">対応ファイル</h3><p data-i18n="helpFormatsBody">画像はJPEG / PNG / WebP、動画はMP4 / WebMに対応します。MOV / M4Vはブラウザーで再生できる場合のみ読み込めます。</p><h3 data-i18n="helpOutputTitle">仕上がり</h3><p data-i18n="helpOutputBody">1素材1秒は固定です。動画の形や表示方法に加え、BGMと撮影年の区切りも必要なときだけ追加できます。</p><h3 data-i18n="helpPrivacyTitle">プライバシー</h3><p data-i18n="helpPrivacyBody">選択した写真・動画・音楽はブラウザー内だけで処理し、外部サーバーへ送信しません。生成した動画も自動送信せず、「MP4を保存」を押したときだけ端末へ書き出します。</p><p data-i18n="helpPrivacyUsage">このアプリから利用状況やファイル情報を外部へ送信する仕組みも入れていません。</p><h3 data-i18n="helpAccessibilityTitle">キーボード操作</h3><ul><li data-i18n="helpKeyboardTab">Tab / Shift+Tabで操作項目を移動できます。</li><li data-i18n="helpKeyboardActivate">Enter / Spaceでボタンや動画カードを操作できます。</li><li data-i18n="helpKeyboardRange">動画の1秒位置は矢印キーでも変更できます。</li><li data-i18n="helpKeyboardEscape">ダイアログはEscapeで閉じられます。</li></ul><h3 data-i18n="helpNotesTitle">注意事項</h3><ul><li data-i18n="helpNoteBrowser">MP4を作れないブラウザーでは利用できません。その場合は最新のChromeまたはEdgeでお試しください。</li><li data-i18n="helpNoteRealtime">動画作成には完成動画と同程度の時間がかかります。途中でキャンセルしても読み込んだ素材は残ります。</li><li data-i18n="helpNoteMemory">大量素材の処理上限は端末の空きメモリによって変わります。処理できない場合は素材数や画質を下げてください。</li><li data-i18n="dateSortNote">撮影日時順は画像や動画から取得できる撮影情報を優先し、取得できない場合はファイル日時を使います。</li></ul><p class="dialog-note" data-i18n="helpLocal">完全ローカル処理です。選択したファイルはこのアプリから外部へ送信されません。</p>
+      <!-- APP:HELP:END -->
       <details class="build-details" data-bk-about>
         <summary>
           <svg class="about-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".8" fill="currentColor" stroke="none"/></svg>
@@ -325,7 +326,7 @@
         <dl class="about-list">
           <div class="about-row"><dt><span data-bk-ja>バージョン</span><span data-bk-en>Version</span></dt><dd id="buildVersion">1.4.2</dd></div>
           <div class="about-row"><dt><span data-bk-ja>本体ライセンス</span><span data-bk-en>App license</span></dt><dd>MIT License</dd></div>
-          <div class="about-row"><dt><span data-bk-ja>生成日時</span><span data-bk-en>Built</span></dt><dd id="builtAt">2026-12-26 11:20 UTC</dd></div>
+          <div class="about-row"><dt><span data-bk-ja>生成日時</span><span data-bk-en>Built</span></dt><dd id="builtAt">2026-12-26 11:27 UTC</dd></div>
           <div class="about-row"><dt><span data-bk-ja>同梱ライブラリ数</span><span data-bk-en>Bundled libraries</span></dt><dd><span id="dependencyCount"></span></dd></div>
         </dl>
         <details class="license-details" data-bk-license>
@@ -352,7 +353,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
         </details>
-        <div data-bk-info data-name="One Second Montage" data-version="1.4.2" data-built="2026-12-26 11:20 UTC" data-revision="" data-variant="">
+        <div data-bk-info data-name="One Second Montage" data-version="1.4.2" data-built="2026-12-26 11:27 UTC" data-revision="" data-variant="">
           <p class="bk-credit">Copyright (c) 2026 ttomohisa</p>
           <div class="bk-source"><span data-bk-ja>ソースコード</span><span data-bk-en>Source code</span><a data-bk-source href="https://github.com/ttomohisa/htmlapps-one-second-montage" rel="noopener noreferrer" target="_blank">https://github.com/ttomohisa/htmlapps-one-second-montage</a></div>
           <div class="bk-actions">
@@ -365,13 +366,13 @@ SOFTWARE.</pre>
           </div>
         </div>
       </details>
-    <!-- APP:HELP:END --></div></dialog>
+    </div></dialog>
   <script>
     (() => {
       'use strict';
 
       const APP_CONFIG = {"$schema":"./schemas/app-config.schema.json","name":"One Second Montage","nameJa":"1秒モンタージュ","slug":"one-second-montage","version":"1.4.2","description":"Turn photos and videos into a one-second-per-item MP4 montage with optional looping music, entirely in the browser.","descriptionJa":"写真や動画を1素材1秒でつなぎ、必要ならBGMも加えたMP4動画をブラウザー内だけで作成します。","defaultLanguage":"auto","repository":{"owner":"ttomohisa","name":"htmlapps-one-second-montage"},"build":{"output":"dist/index.html","blockRuntimeNetwork":true,"selfExtract":{"enabled":true,"output":"dist/index.self-extract.html"},"sizeBudget":{"readableWarningMb":25,"selfExtractWarningMb":12}}};
-      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.2","generatedAtUtc":"2026-12-26T11:20:40.7869271Z","app":{"name":"One Second Montage","slug":"one-second-montage","version":"1.4.2"},"dependencies":[]};
+      const BUILD_MANIFEST = {"schemaVersion":2,"builder":"single-html-app-template/1.2","generatedAtUtc":"2026-12-26T11:27:16.3740841Z","app":{"name":"One Second Montage","slug":"one-second-montage","version":"1.4.2"},"dependencies":[]};
       // Asset payloads are Base64 exactly once. The JSON bundle itself is embedded directly.
       const assetBundle = {"schemaVersion":2,"dependencies":{}};
       const blobUrls = new Set();

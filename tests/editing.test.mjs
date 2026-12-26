@@ -56,7 +56,12 @@ function harness({ items = [makeItem(0), makeItem(1, 2025), makeItem(2)], yearDi
   const names = ['counts', 'musicSignature', 'outputSignature', 'markOutputChanged', 'isBusy', 'updateControls', 'renderOutputState', 'setProcessing', 'setImporting', 'clearOutput', 'sortTimestamp', 'itemYear', 'buildRenderSequence', 'yearDividerCount', 'outputDuration', 'removeItem', 'createVideo', 'setProcessStatus', 'updateProgress', 'hideError', 'showToast', 'releaseItem', 'setManualOrder', 'renderSortControl', 'renderReorderList', 'renderAfterItemChange', 'moveItem', 'sortItems', 'requestCancel', 'cancelledError', 'isCancelledError', 'throwIfCancelled', 'addFiles'];
   for (const name of ['focusRenderedControl','restoreReorderFocus','restoreRemovalFocus']) if (source.includes('function '+name+'(')) names.push(name);
   if (source.includes('function reverseItems(')) names.push('reverseItems');
-  vm.runInContext(source.split('\n').find(line => line.includes('const AppToast = (()=>')) + '\n' + names.map(extract).join('\n'), ctx);
+  // Load the real controller whether the HTML keeps it on a single line or several lines.
+  ctx.window = ctx;
+  const toastStart = source.indexOf('const AppToast =');
+  const toastEnd = source.indexOf('window.AppToast', toastStart);
+  assert(toastStart >= 0 && toastEnd > toastStart, 'AppToast controller exists');
+  vm.runInContext(source.slice(toastStart, toastEnd) + '\n' + names.map(extract).join('\n'), ctx);
   const reverseBinding = source.split('\n').find(line => line.includes("$('#reverseOrderButton').addEventListener"));
   if (reverseBinding) vm.runInContext(reverseBinding, ctx);
   const run = code => vm.runInContext(code, ctx);

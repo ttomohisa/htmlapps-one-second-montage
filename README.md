@@ -175,3 +175,9 @@ In Help, open **About this app** for the version, UTC build time, full app licen
 ## v1.4.1
 
 Tab reaches the visible file picker once per action. Status messages stay clear of controls and allow clicks and taps through the message text.
+
+## v1.4.2
+
+Show the count of added items in the desktop header. The entire GitHub link stays clear when the window changes size or rotates. Undo is still available after deleting an item.
+
+Build the app, then run `node scripts/verify-footer.cjs` with Playwright installed to check the link during feedback and across viewport changes in both languages.

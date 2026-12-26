@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 1.4.2 - 2026-12-26
+
+- Show the count of added items in the desktop header. The entire GitHub link stays clear when the window changes size or rotates. Undo is still available after deleting an item.
+
 ## 1.4.1 - 2026-12-26
 
 - Tab reaches the visible file picker once per action. Status messages stay clear of controls and allow clicks and taps through the message text.

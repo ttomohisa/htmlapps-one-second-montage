@@ -1,4 +1,4 @@
-# APP_SPEC — One Second Montage v1.4.1
+# APP_SPEC — One Second Montage v1.4.2
 
 ## Goal
 
@@ -255,3 +255,9 @@ v1.3.0 implementation complete. Built-in/custom looping music, year dividers, du
 ## v1.4.1 — 操作要件
 
 ファイル選択では、画面に見える操作だけがTabの移動先になります。通知を操作欄から離し、通知本文がタップやクリックを遮らないようにしました。
+
+## v1.4.2 — 操作要件
+
+PCで素材を追加するとヘッダーに件数が表示されます。画面の高さや向きが変わっても、フッターのGitHubリンク全体が見えます。削除の「元に戻す」は引き続き利用できます。
+
+幅821px以上では短い完了通知をヘッダー内に置く。通知中に820px以下との境目をまたいでも、通知を重複させず表示位置を切り替える。通知とフッターのGitHubリンクの交差面積は0とする。

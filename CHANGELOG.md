@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 1.4.3 - 2026-12-27
+
+- The app name stays available as the main heading while you work. Heading levels now follow the structure of the workspace for easier navigation.
+
 ## 1.4.2 - 2026-12-26
 
 - Show the count of added items in the desktop header. The entire GitHub link stays clear when the window changes size or rotates. Undo is still available after deleting an item.

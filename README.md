@@ -181,3 +181,7 @@ Tab reaches the visible file picker once per action. Status messages stay clear 
 Show the count of added items in the desktop header. The entire GitHub link stays clear when the window changes size or rotates. Undo is still available after deleting an item.
 
 Build the app, then run `node scripts/verify-footer.cjs` with Playwright installed to check the link during feedback and across viewport changes in both languages.
+
+## v1.4.3
+
+The app name stays available as the main heading while you work. Heading levels now follow the structure of the workspace for easier navigation.

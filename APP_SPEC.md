@@ -1,4 +1,4 @@
-# APP_SPEC — One Second Montage v1.4.2
+# APP_SPEC — One Second Montage v1.4.3
 
 ## Goal
 
@@ -261,3 +261,7 @@ v1.3.0 implementation complete. Built-in/custom looping music, year dividers, du
 PCで素材を追加するとヘッダーに件数が表示されます。画面の高さや向きが変わっても、フッターのGitHubリンク全体が見えます。削除の「元に戻す」は引き続き利用できます。
 
 幅821px以上では短い完了通知をヘッダー内に置く。通知中に820px以下との境目をまたいでも、通知を重複させず表示位置を切り替える。通知とフッターのGitHubリンクの交差面積は0とする。
+
+## v1.4.3 — 操作要件
+
+操作中も、アプリ名をページの主見出しとして見出し一覧から探せます。見出しの階層を画面の構成に合わせ、見出し間を順に移動できるようにしました。

@@ -43,6 +43,6 @@ test('the footer and end of Help share the build version and the app license', (
   assert.ok(help.includes('>' + expected + '</dd>'));
   assert.equal((help.match(/data-built="/g) || []).length, 1);
   assert.match(help, /data-bk-license\b[\s\S]*data-bk-copy\b/);
-  assert.match(help, /<\/details>\s*(?:<!--[^>]*-->\s*)?(?:<\/div>\s*)*(?:<!--[^>]*-->\s*)?<\/dialog>$/);
+  assert.match(help, /<\/details>\s*<\/div>\s*<div class="dialog-footer">\s*<button[^>]*id="closeHelpFooterButton"[^>]*data-i18n="close"[^>]*>閉じる<\/button>\s*<\/div>\s*<\/dialog>$/);
   assert.equal((help.match(/id="dependencyCount"/g) || []).length, 1);
 });

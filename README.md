@@ -14,7 +14,7 @@ A single-HTML browser app that turns mixed photos and videos into an MP4 montage
 
 GitHub Pages delivers the initial HTML. After it loads, file reading, thumbnails, clip selection, rendering, preview, and MP4 creation run locally in the browser. The photos and videos you select are not uploaded by the app.
 
-[![One Second Montage screenshot](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-one-second-montage/)
+[![One Second Montage with five photos, two videos and three year dividers for a 10-second MP4](assets/screenshot-en.png)](https://ttomohisa.github.io/htmlapps-one-second-montage/)
 
 ## Features
 
@@ -84,9 +84,9 @@ Repository validation (`scripts/check-repository.ps1`) additionally requires Nod
 ### Keyboard operation
 
 - Use `Tab` / `Shift+Tab` to move through controls.
-- Press `Enter` / `Space` on a video card to open its one-second selector.
+- On a video card, press `Enter` or `Space` on **Choose one second** to open the selector. Press `Tab` to reach **Move** (in **Fill frame** mode) and **Remove item** separately.
 - Use the arrow keys to adjust the one-second start position or fine-tune crop positioning in the **Move** dialog.
-- Press `Esc` to close dialogs.
+- Press `Esc` to close dialogs. Help also has a **Close** button after **About this app**.
 
 ## Publish with GitHub Pages
 

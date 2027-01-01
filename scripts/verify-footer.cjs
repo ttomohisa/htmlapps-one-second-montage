@@ -27,6 +27,9 @@ async function start(page) {
 async function undo(page) {
   const remove = page.locator('.thumb-delete');
   await remove.first().click();
+  await page.locator('#confirmDeleteButton').click();
+  assert.equal(await remove.count(), 0, 'the item must be removed before Undo');
+  await page.locator('#appToastAction').waitFor();
   await page.locator('#appToastAction').press('Enter');
   await remove.first().waitFor({ state: 'visible' });
   assert.equal(await remove.count(), 1);

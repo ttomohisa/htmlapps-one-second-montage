@@ -97,12 +97,14 @@ JPEG / PNG / WebP画像と動画をまとめて読み込み、**1素材1秒**で
 - 日本語 / 英語の主要画面・状態・エラー・ヘルプを同じ機能範囲で提供する。
 - ヘルプは「使い方 / 対応ファイル / 仕上がり / プライバシー / キーボード操作 / 注意事項」に分け、開発バージョン名や内部技術を通常説明へ出さない。
 - プライバシー説明では、選択ファイルを外部サーバーへ送信しないこと、生成動画を自動送信しないこと、保存操作時のみ端末へ書き出すことを明示する。
-- `Tab` / `Shift+Tab` で操作箇所を移動でき、動画カードは `Enter` / `Space`、1秒位置は矢印キーで操作できる。
+- `Tab` / `Shift+Tab` で操作箇所を移動できる。動画カードでは「使う1秒を選ぶ」、画面いっぱい時の「位置」、削除をそれぞれ独立したボタンにし、操作名とファイル名を読み上げられるようにする。
+- 「使う1秒を選ぶ」は `Enter` / `Space` で開き、矢印キーで開始位置を調整できる。閉じたらすぐに元のボタンにフォーカスを戻す。サムネイルの更新でその後のフォーカス移動を妨げない。「位置」や削除、並べ替えハンドルの操作では1秒選択を開かない。
+- 「位置」のプレビューが表示されたら、動きを減らす設定でもプレビューにフォーカスを移し、すぐに矢印キーで調整できるようにする。
 - 処理領域へ `aria-busy`、進捗へ読み上げ用ラベルと値、完成状態へライブ通知を付与する。
 - 動画位置スライダーは現在の使用範囲を `aria-valuetext` で読み上げ可能にする。
 - ダイアログを閉じた後は、呼び出し元または対応する素材カードへフォーカスを戻す。
 - `prefers-reduced-motion` を尊重し、スマートフォンの主要タップ領域は44px程度を確保する。
-- 長いヘルプはダイアログ内でスクロールでき、末尾にも閉じる操作を置く。
+- 長いヘルプはダイアログ内でスクロールできる。本文末尾の「アプリ情報」の後に「閉じる」ボタンを置く。ヘッダーの閉じるボタン、`Escape`、背景クリックでも閉じられ、いずれの場合もヘルプボタンにフォーカスを戻す。
 
 ## Main flow
 
@@ -225,7 +227,7 @@ MP4生成には `MediaRecorder` + `canvas.captureStream()` とブラウザーの
 
 ## Release status
 
-v1.3.0 implementation complete. Built-in/custom looping music, year dividers, duration accounting, audio/video MP4 output, local-only processing, and the existing v1.2 feature set are covered by regression checks.
+v1.4.3 is the current release. It includes per-item crop positioning, optional music fade-out, offline app information, and the keyboard, notification, and heading improvements described below.
 
 ## Header normalization (1.3.1)
 

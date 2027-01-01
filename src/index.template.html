@@ -751,9 +751,35 @@
       function stopClipPreview({reset=true}={}){const editor=state.clipEditor,video=$('#clipPreview');if(!editor)return;editor.previewing=false;clearTimeout(editor.previewTimer);editor.previewTimer=0;video.pause();if(reset)void seekVideo(video,editor.pendingStart).catch(()=>{});renderClipEditorText();}
       async function playClipPreview(){const editor=state.clipEditor;if(!editor)return;const item=state.items[editor.index],video=$('#clipPreview');if(editor.previewing){stopClipPreview();return;}clearTimeout(editor.previewTimer);await seekVideo(video,editor.pendingStart);editor.previewing=true;renderClipEditorText();try{await video.play();}catch{editor.previewing=false;renderClipEditorText();return;}editor.previewTimer=setTimeout(()=>stopClipPreview(),1000);}
       async function refreshVideoThumbnail(item,time){const revision=(item.thumbnailRevision||0)+1;item.thumbnailRevision=revision;const {video,url}=await openVideoFile(item.file);try{throwIfCancelled();await seekVideo(video,Math.min(Math.max(0,time),Math.max(0,item.duration-.001)));const canvas=document.createElement('canvas');canvas.width=320;canvas.height=180;const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return;drawFit(ctx,video,canvas.width,canvas.height);const blob=await canvasBlob(canvas);if(revision!==item.thumbnailRevision||!state.items.includes(item))return;const next=URL.createObjectURL(blob);if(item.thumbUrl)URL.revokeObjectURL(item.thumbUrl);item.thumbUrl=next;}finally{video.pause();video.removeAttribute('src');video.load();URL.revokeObjectURL(url);}}
-      function focusClipButton(index){requestAnimationFrame(()=>{document.querySelector(`.thumb-card[data-index="${index}"] .thumb-clip`)?.focus();});}
       async function openClipEditor(index){if(isBusy()||state.clipEditor)return;const item=state.items[index];if(!item||item.kind!=='video')return;const dialog=$('#clipDialog'),video=$('#clipPreview'),url=URL.createObjectURL(item.file),maxStart=Math.max(0,item.duration-1);state.clipEditor={index,pendingStart:item.clipStart,originalStart:item.clipStart,url,previewing:false,previewTimer:0};video.src=url;video.muted=true;video.playsInline=true;$('#clipFilename').textContent=item.file.name;$('#clipFilename').title=item.file.name;$('#clipRange').max=String(maxStart);$('#clipRange').value=String(item.clipStart);$('#clipRange').disabled=item.duration<1;$('#resetClipButton').disabled=item.duration<1;$('#clipShortNote').hidden=item.duration>=1;try{if(video.readyState<1)await waitForMedia(video,'loadedmetadata');if(video.readyState<2)await waitForMedia(video,'loadeddata');await seekVideo(video,item.clipStart);renderClipEditorText();dialog.showModal();requestAnimationFrame(()=>{(item.duration>=1?$('#clipRange'):$('#previewClipButton')).focus();});}catch(error){console.warn('[One Second Montage] clip editor failed',error);closeClipEditor(false);showToast(t('videoDecodeFailed'),{duration:4200});}}
-      function closeClipEditor(apply){const editor=state.clipEditor;if(!editor)return;const returnIndex=editor.index,item=state.items[returnIndex],video=$('#clipPreview');stopClipPreview({reset:false});let refresh=null;if(apply&&item){const nextStart=Math.max(0,Math.min(editor.pendingStart,Math.max(0,item.duration-1))),changed=Math.abs(nextStart-item.clipStart)>.025;item.clipStart=nextStart;item.adjusted=item.duration>=1&&Math.abs(item.clipStart-item.autoClipStart)>.025;if(changed)markOutputChanged();const thumbTime=Math.min(item.clipStart+Math.min(.5,item.duration/2),Math.max(0,item.duration-.001));refresh=refreshVideoThumbnail(item,thumbTime);}video.pause();video.removeAttribute('src');video.load();URL.revokeObjectURL(editor.url);state.clipEditor=null;if($('#clipDialog').open)$('#clipDialog').close();renderThumbs();renderSummary();if(refresh){const finish=()=>{const currentIndex=state.items.indexOf(item);if(currentIndex>=0){renderThumbs();focusClipButton(currentIndex);}};void refresh.then(finish,finish);}else focusClipButton(returnIndex);}
+      function closeClipEditor(apply){
+        const editor=state.clipEditor;
+        if(!editor)return;
+        const item=state.items[editor.index],video=$('#clipPreview');
+        stopClipPreview({reset:false});
+        if(apply&&item){
+          const nextStart=Math.max(0,Math.min(editor.pendingStart,Math.max(0,item.duration-1)));
+          const changed=Math.abs(nextStart-item.clipStart)>.025;
+          item.clipStart=nextStart;
+          item.adjusted=item.duration>=1&&Math.abs(item.clipStart-item.autoClipStart)>.025;
+          if(changed)markOutputChanged();
+        }
+        video.pause();video.removeAttribute('src');video.load();URL.revokeObjectURL(editor.url);
+        state.clipEditor=null;
+        if($('#clipDialog').open)$('#clipDialog').close();
+        renderThumbs();renderSummary();
+        if(!item)return;
+        const cardSelector=`#thumbGrid .thumb-card[data-sequence="${item.sequence}"]`;
+        document.querySelector(cardSelector+' .thumb-clip')?.focus();
+        if(!apply)return;
+        // Replace only the image. Redrawing the grid here would steal focus after the next Tab.
+        const thumbTime=Math.min(item.clipStart+Math.min(.5,item.duration/2),Math.max(0,item.duration-.001));
+        void refreshVideoThumbnail(item,thumbTime).then(()=>{
+          if(!state.items.includes(item))return;
+          const image=document.querySelector(cardSelector+' .thumb-preview img');
+          if(image&&image.src!==item.thumbUrl)image.src=item.thumbUrl;
+        },()=>{/* Keep the existing thumbnail if the frame cannot be decoded. */});
+      }
 
 
       function renderPositionEditor(){const editor=state.positionEditor;if(!editor?.renderer)return;const canvas=$('#positionCanvas'),ctx=canvas.getContext('2d',{alpha:false});if(ctx)drawFill(ctx,editor.renderer.source,canvas.width,canvas.height,editor.pendingX,editor.pendingY);}

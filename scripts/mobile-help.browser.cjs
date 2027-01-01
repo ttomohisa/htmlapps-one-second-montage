@@ -38,6 +38,7 @@ async function checkVideoCard(page, language, label) {
     const crop = await move.boundingBox(), drag = await card.locator('.drag-handle').boundingBox();
     assert.ok(crop.width >= 44 && crop.height >= 44 && crop.x + crop.width <= drag.x, label + ': video touch targets do not overlap');
   }
+  const previousThumbnail = await card.locator('.thumb-preview img').getAttribute('src');
   for (const key of ['Enter', 'Space']) {
     await clip.press(key);
     await page.locator('#clipRange:focus').waitFor();
@@ -47,10 +48,11 @@ async function checkVideoCard(page, language, label) {
       await page.keyboard.press('ArrowRight');
       await page.locator('#applyClipButton').press('Enter');
     }
-    await card.locator('.thumb-clip:focus-visible').waitFor();
+    assert.ok(await clip.evaluate(el => el.matches(':focus-visible')), label + ': immediate focus on return');
     assert.equal(await card.evaluate(el => getComputedStyle(el).outlineStyle), 'solid', label + ': visible clip focus');
   }
   await page.keyboard.press('Tab');
+  await page.waitForFunction(previous => document.querySelector('.is-video .thumb-preview img').src !== previous, previousThumbnail);
   assert.ok(await move.evaluate(el => el.matches(':focus')), label + ': Tab from clip to Move');
   await activate(move);
   await page.locator('#positionCanvas:focus').waitFor();

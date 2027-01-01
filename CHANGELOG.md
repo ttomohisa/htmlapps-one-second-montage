@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Give video cards separate controls for choosing a second, adjusting the crop, and removing the item.
+- Give video cards separate controls for choosing a second, adjusting the crop, and removing the item. Keep keyboard focus in place when the thumbnail finishes updating.
 - Focus the crop preview when it appears so arrow keys work immediately with reduced motion enabled.
 - Restore the Close button at the end of Help. Match the English instructions to **Move** and clarify when **Undo** is available.
 - Refresh both README screenshots with the current editing view.

@@ -177,13 +177,16 @@ test('all inline application scripts parse without browser globals', () => {
   for (const [, , script] of scripts) new vm.Script(script);
 });
 
-test('help markup and both languages explain reversal and temporary Undo unavailability', () => {
-  assert.match(source.match(/<li data-i18n="helpStep2">(.*?)<\/li>/)[1], /全素材を逆順にする/);
-  for (const language of ['ja', 'en']) {
-    const h = harness({ language }), help = h.run("t('helpStep2')");
-    assert.match(help, language === 'ja' ? /全素材を逆順にする/ : /Reverse all items/);
-    assert.match(help, language === 'ja' ? /5秒.*読み込み・作成中/ : /5 seconds.*importing or creating/);
-  }
+test('Japanese Help retains the initial guidance for reversing, positioning and Undo', () => {
+  const expected = '並び順と自動で選ばれた1秒を確認します。「並べ替え」から「全素材を逆順にする」で写真も含む全体を反転できます。動画を選ぶと使う1秒を調整できます。「画面いっぱい」の場合は各素材の「位置」で切り抜き位置も動かせます。削除の「元に戻す」は5秒間で、読み込み・作成中は操作できません。';
+  assert.equal(source.match(/<li data-i18n="helpStep2">(.*?)<\/li>/)[1], expected);
+  assert.equal(harness({ language: 'ja' }).run("t('helpStep2')"), expected);
+});
+
+test('English Help names Move and explains the five-second Undo window and busy states', () => {
+  const en = harness({ language: 'en' });
+  assert.equal(en.run("t('positionShort')"), 'Move');
+  assert.equal(en.run("t('helpStep2')"), 'Review the order and the selected clips. In Reorder, choose Reverse all items to reverse the whole sequence, including photos. Select a video to choose which second to use. In Fill frame, use Move to adjust the crop for each item. After removing an item, you have 5 seconds to select Undo. Undo is unavailable while the app is importing files or creating a video.');
 });
 
 for (const sortMode of ['name', 'date', 'manual']) test(`reverse uses the actual ${sortMode} order, including duplicate filenames`, () => {

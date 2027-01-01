@@ -17,3 +17,7 @@ Do not assume that a package being available from npm makes it compatible with M
 ## Built-in music in One Second Montage
 
 `Soft Steps` and `Warm Pulse` are lightweight original loops synthesized by code in this repository. They do not include or load third-party audio recordings or music assets.
+
+## README screenshots
+
+The sample thumbnails in both screenshots use [Yellowstone National Park photographs](https://www.nps.gov/yell/index.htm) by Jacob W. Frank, Brett Raeburn, Jim Peaco, and Neal Herbert of the U.S. National Park Service. The app does not include or download the sample files.

@@ -15,6 +15,60 @@ async function prepareApp(page, width, label) {
   await page.locator('.thumb-card').first().waitFor();
   assert.equal(await page.locator('#mobileActions').isVisible(), width <= 600, label + ': loaded mobile Add/Create actions preserved');
 }
+
+async function checkVideoCard(page, language, label) {
+  // A seekable VP8 clip works even in browsers without H.264 playback.
+  // ffmpeg -f lavfi -i color=teal:size=96x64:rate=2:duration=2 -c:v libvpx -bitexact clip.webm
+  await page.locator('#fileInput').setInputFiles(path.resolve(__dirname, '../tests/fixtures/clip.webm'));
+  const card = page.locator('.thumb-card.is-video');
+  await card.waitFor();
+  const actions = language === 'ja' ? ['使う1秒を選ぶ', '位置', '素材を削除'] : ['Choose one second', 'Move', 'Remove item'];
+  const [clip, move, remove] = actions.map(action => card.getByRole('button', { name: 'clip.webm · ' + action, exact: true }));
+  const phone = page.viewportSize().width <= 600;
+  const activate = button => phone ? button.tap() : button.click();
+  assert.equal(await card.getByRole('button').count(), 2, label + ': clip and remove in Fit');
+  await page.locator('#fitModeSelect').selectOption('fill');
+  assert.notEqual(await card.getAttribute('role'), 'button', label + ': the card is not a button');
+  assert.equal(await card.evaluate(el => el.tabIndex), -1, label + ': no extra card tab stop');
+  assert.equal(await card.getByRole('button').count(), 3, label + ': one accessible button per action');
+  assert.equal(await card.locator('button button, [role="button"] button').count(), 0, label + ': no nested buttons');
+  assert.equal(await page.locator('.thumb-card.is-image').getByRole('button').count(), 2, label + ': images have Move and Remove only');
+  assert.equal(await move.innerText(), actions[1], label + ': visible Move name');
+  if (phone) {
+    const crop = await move.boundingBox(), drag = await card.locator('.drag-handle').boundingBox();
+    assert.ok(crop.width >= 44 && crop.height >= 44 && crop.x + crop.width <= drag.x, label + ': video touch targets do not overlap');
+  }
+  for (const key of ['Enter', 'Space']) {
+    await clip.press(key);
+    await page.locator('#clipRange:focus').waitFor();
+    assert.equal(await page.locator('#clipFilename').textContent(), 'clip.webm', label);
+    if (key === 'Enter') await page.keyboard.press('Escape');
+    else {
+      await page.keyboard.press('ArrowRight');
+      await page.locator('#applyClipButton').press('Enter');
+    }
+    await card.locator('.thumb-clip:focus-visible').waitFor();
+    assert.equal(await card.evaluate(el => getComputedStyle(el).outlineStyle), 'solid', label + ': visible clip focus');
+  }
+  await page.keyboard.press('Tab');
+  assert.ok(await move.evaluate(el => el.matches(':focus')), label + ': Tab from clip to Move');
+  await activate(move);
+  await page.locator('#positionCanvas:focus').waitFor();
+  await page.keyboard.press('ArrowUp');
+  assert.equal(await page.locator('#clipPreview').getAttribute('src'), null, label + ': Move does not load the clip editor');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Tab');
+  assert.ok(await remove.evaluate(el => el.matches(':focus')), label + ': Tab from Move to Remove');
+  await activate(remove);
+  assert.ok(await page.locator('#deleteDialog').isVisible(), label + ': independent removal');
+  assert.equal(await page.locator('#clipPreview').getAttribute('src'), null, label + ': Remove does not load the clip editor');
+  await page.keyboard.press('Escape');
+  await activate(clip);
+  await page.locator('#clipDialog').waitFor();
+  await page.keyboard.press('Escape');
+  await card.locator('.thumb-clip:focus').waitFor();
+}
+
 async function smoke(page, results, file) {
   await page.locator('#mobileCreateButton').click();
   await page.locator('#resultSection').waitFor({state:'visible',timeout:30000});
@@ -166,8 +220,8 @@ async function main() {
   try {
     for (const file of ['dist/index.html', 'dist/index.self-extract.html', 'one-second-montage.html']) {
       for (const language of ['ja', 'en']) {
-        for (const [width, height] of [[1360, 900], [601, 568], [600, 568], [360, 640], [320, 568], [393, 252]]) {
-          const context = await browser.newContext({ viewport: { width, height }, locale: language, reducedMotion: 'reduce' });
+        for (const [width, height] of [[1360, 900], [601, 568], [600, 568], [390, 844], [360, 640], [320, 568], [393, 252]]) {
+          const context = await browser.newContext({ viewport: { width, height }, locale: language, reducedMotion: 'reduce', hasTouch: width <= 600 });
           const page = await context.newPage();
           const errors = [], requests = [];
           page.on('pageerror', error => errors.push(error.message));
@@ -281,15 +335,13 @@ async function main() {
             assert.equal(await page.locator(buildSelector).isVisible(), true, label);
             for (const id of ['buildVersion', 'builtAt', 'dependencyCount']) assert.equal(await page.locator('#' + id).count(), 1, label);
 
-            if (await page.locator(buildSelector).getAttribute('open') === null) {
-              const summary = page.locator(buildSelector).locator(':scope > summary');
-              await summary.focus();
-              await page.keyboard.press('Enter');
-              assert.equal(await page.locator(buildSelector).getAttribute('open'), '', label);
-              assert.notEqual(await page.locator('#buildVersion').innerText(), '—', label);
-              assert.notEqual(await page.locator('#builtAt').innerText(), '—', label);
-              assert.match(await page.locator('#builtAt').innerText(), /\d{4}/, label + ': populated build timestamp');
-            }
+            assert.equal(await page.locator(buildSelector).getAttribute('open'), null, label + ': About starts collapsed');
+            const summary = page.locator(buildSelector).locator(':scope > summary');
+            await summary.press('Enter');
+            assert.equal(await page.locator(buildSelector).getAttribute('open'), '', label);
+            assert.notEqual(await page.locator('#buildVersion').innerText(), '—', label);
+            assert.notEqual(await page.locator('#builtAt').innerText(), '—', label);
+            assert.match(await page.locator('#builtAt').innerText(), /\d{4}/, label + ': populated build timestamp');
             await body.evaluate(el => { el.scrollTop = el.scrollHeight; });
             const finalItem = page.locator('[data-bk-about] [data-bk-copy]');
             assert.match(await page.locator('#dependencyCount').textContent(), /^\d+$/);
@@ -300,8 +352,10 @@ async function main() {
             assert.ok(await body.evaluate(el => el.scrollWidth <= el.clientWidth + 1), label + ': Help width');
             const headerBox = await page.locator('#helpDialog .dialog-header').boundingBox();
             assert.ok(headerBox && headerBox.x >= 0 && headerBox.x + headerBox.width <= width && headerBox.y >= 0 && headerBox.y + headerBox.height <= height, label + ': header visible');
-            assert.equal(await page.locator('#helpDialog .dialog-footer').count(), 0, label + ': redundant Help footer is absent');
-            assert.equal(await page.locator('#closeHelpFooterButton').count(), 0, label + ': redundant footer Close is absent');
+            const footerClose = page.locator('#helpDialog .dialog-footer #closeHelpFooterButton');
+            assert.equal(await footerClose.innerText(), language === 'ja' ? '閉じる' : 'Close', label + ': localized footer action');
+            const footerBox = await footerClose.boundingBox();
+            assert.ok(footerBox && footerBox.y >= bodyBox.y + bodyBox.height - 1 && footerBox.y + footerBox.height <= height, label + ': Close is reachable below Help');
             assert.equal(await page.locator('#closeHelpButton').isVisible(), true, label + ': header Close remains visible');
             if (file === 'dist/index.html' && [1360, 320].includes(width)) {
               await page.screenshot({ path: path.join(results, `help-${language}-${width}.png`) });
@@ -314,14 +368,29 @@ async function main() {
             await page.mouse.wheel(0, 400);
             await page.waitForTimeout(100);
             assert.equal(await page.evaluate(() => scrollY), beforeScroll, label + ': background locked');
+            await finalItem.focus();
+            await page.keyboard.press('Tab');
+            assert.ok(await footerClose.evaluate(el => el.matches(':focus')), label + ': Tab reaches Close after About');
+            await page.keyboard.press('Enter');
+            assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': footer Close');
+            await page.locator('#helpButton:focus').waitFor();
+            await page.keyboard.press('Shift+Tab');
+            await page.locator(buildSelector + ':not([open])').waitFor({ state: 'attached' });
+            assert.equal(await page.evaluate(() => document.activeElement.id), 'languageButton', label + ': closing Help respects the next Tab');
+            await page.locator('#helpButton').click();
+            assert.equal(await page.locator(buildSelector).getAttribute('open'), null, label + ': About resets on close');
             await page.keyboard.press('Escape');
             assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': Escape');
+            await page.locator('#helpButton:focus').waitFor();
             await page.locator('#helpButton').click();
             await page.locator('#closeHelpButton').click();
             assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': reopen and Close');
+            await page.locator('#helpButton:focus').waitFor();
             await page.locator('#helpButton').click();
             await page.mouse.click(2, 1);
             assert.equal(await page.locator('#helpDialog').isVisible(), false, label + ': backdrop');
+            await page.locator('#helpButton:focus').waitFor();
+            if ([1360, 390, 320].includes(width)) await checkVideoCard(page, language, label);
             if (file !== 'one-second-montage.html' && language === 'ja' && width === 360) await smoke(page, results, file);
             if (file === 'dist/index.html' && language === 'ja' && width === 360) await interactionSmoke(page, results, label);
             assert.deepEqual(errors, [], label + ': console errors');

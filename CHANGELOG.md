@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## Unreleased
+
+- Give video cards separate controls for choosing a second, adjusting the crop, and removing the item.
+- Focus the crop preview when it appears so arrow keys work immediately with reduced motion enabled.
+- Restore the Close button at the end of Help. Match the English instructions to **Move** and clarify when **Undo** is available.
+- Refresh both README screenshots with the current editing view.
+
 ## 1.4.3 - 2026-12-27
 
 - The app name stays available as the main heading while you work. Heading levels now follow the structure of the workspace for easier navigation.
@@ -11,9 +18,6 @@
 ## 1.4.1 - 2026-12-26
 
 - Tab reaches the visible file picker once per action. Status messages stay clear of controls and allow clicks and taps through the message text.
-
-## Unreleased
-
 - Place the version and app license in the desktop footer. Make version details, source and the license available offline in Help on phones and desktops.
 - Add a version-only copy action with a manual fallback when clipboard access is denied.
 
@@ -57,13 +61,9 @@
 
 - Normalize the header language switch to EN / JA with localized destination tooltips and accessible names.
 - Keep Help labels localized and synchronize the three-part app version without changing local-processing behavior.
-
-## Unreleased
-
 - Add Japanese/English **Reverse all items** in Reorder, preserving clip choices, item metadata, the finished MP4, and the edited output filename.
-- Prevent remove Undo from changing the item list during import or rendering, which could previously produce an MP4 whose reported count and freshness did not match its contents. Keep unexpired Undo available after completion/cancellation without extending its five-second window.
+- Disable **Undo** during import or rendering to keep the item list and MP4 in sync. When processing finishes or is cancelled, restore Undo for the remainder of the original five-second window.
 - Add offline Node.js behavior tests for ordering, Undo timing, gated rendering, and all four source/release representations to repository validation.
-
 - Fix dependency maintenance reports for empty or null dependency lists under PowerShell strict mode.
 - Run offline report regressions (empty, disabled, current, and update-policy cases) from the normal repository check.
 
